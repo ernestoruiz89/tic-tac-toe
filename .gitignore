@@ -1,0 +1,18 @@
+# Node.js
+node_modules/
+/dist/
+/build/
+
+# dependencies
+package-lock.json
+
+# testing
+/coverage/
+
+# production
+/bundle/
+
+# misc
+.DS_Store
+.env
+.vscode/
