@@ -63,9 +63,3 @@ Contributions are what make the open source community such an amazing place to l
 ## License
 
 Distributed under the MIT License. See `LICENSE` for more information.
-
-## Contact
-
-Your Name - your_email@example.com
-
-Project Link: [https://github.com/your_username/your_project](https://github.com/your_username/your_project)
