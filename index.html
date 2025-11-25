@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Juego de Tic Tac Toe multijugador en tiempo real con efectos glassmorphism y animaciones suaves">
+    <title>Tic Tac Toe - Multijugador</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Notificación -->
+    <div id="notification" class="notification"></div>
+
+    <div class="container">
+        <!-- Pantalla de Lobby -->
+        <div id="lobbyScreen" class="lobby-screen">
+            <div class="game-card">
+                <h1 class="game-title">Tic Tac Toe</h1>
+                <p class="subtitle">Multijugador en Tiempo Real</p>
+
+                <!-- Opciones de lobby -->
+                <div id="lobbyOptions" class="lobby-options">
+                    <button id="createRoomBtn" class="lobby-btn primary-btn">
+                        🎮 Crear Sala
+                    </button>
+
+                    <div class="divider">
+                        <span>O</span>
+                    </div>
+
+                    <div class="join-room-section">
+                        <input type="text" id="roomCodeInput" class="room-code-input"
+                            placeholder="Código de sala (6 caracteres)" maxlength="6">
+                        <button id="joinRoomBtn" class="lobby-btn secondary-btn">
+                            🏠 Unirse a Sala
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sala de espera -->
+                <div id="waitingRoom" class="waiting-room" style="display: none;">
+                    <div class="waiting-content">
+                        <div class="spinner"></div>
+                        <h2>Esperando oponente...</h2>
+                        <p class="waiting-text">Comparte este código con tu amigo:</p>
+
+                        <div class="room-code-display">
+                            <span id="roomCodeDisplay" class="room-code">------</span>
+                            <button onclick="copyRoomCode()" class="copy-btn" title="Copiar código">
+                                📋
+                            </button>
+                        </div>
+
+                        <div class="player-info">
+                            <p>Eres el jugador: <strong id="playerSymbolDisplay">X</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de Juego -->
+        <div id="gameScreen" class="game-screen" style="display: none;">
+            <div class="game-card">
+                <h1 class="game-title">Tic Tac Toe</h1>
+
+                <div class="game-info">
+                    <div class="player-info-game">
+                        <span class="info-label">Eres:</span>
+                        <span id="yourSymbol" class="your-symbol">X</span>
+                    </div>
+
+                    <div id="turnIndicator" class="turn-indicator">
+                        Tu turno
+                    </div>
+
+                    <div class="score-board">
+                        <div class="score-item">
+                            <span class="score-label">Victorias</span>
+                            <span id="scoreX" class="score-value">0</span>
+                        </div>
+                        <div class="score-divider"></div>
+                        <div class="score-item">
+                            <span class="score-label">Empates</span>
+                            <span id="scoreDraw" class="score-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="gameStatus" class="game-status"></div>
+
+                <div id="gameBoard" class="game-board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+
+                <button id="resetBtn" class="reset-btn">Nueva Partida</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.io Client from CDN -->
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="multiplayer.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
